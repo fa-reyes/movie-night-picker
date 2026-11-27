@@ -1,0 +1,27 @@
+{
+  "name": "movie-night-picker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fa-reyes/movie-night-picker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fa-reyes/movie-night-picker/issues"
+  },
+  "homepage": "https://github.com/fa-reyes/movie-night-picker#readme",
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
