@@ -1,0 +1,38 @@
+:root {
+    --color-primary: #2dd4bf;
+    --color-secondary: #38bdf8;
+    --color-muted: #8fa7b3;
+    --color-text: #e6f1f5;
+    --color-background: #0b1215;
+    --color-card: #14222a;
+    --font-title: "Bebas Neue", sans-serif;
+    --font-text: "Inter", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-text);
+    line-height: 1.5;
+}
+
+h1, h2 {
+    font-family: var(--font-title);
+    font-weight: 400;
+}
+
+h1 {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}

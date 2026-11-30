@@ -1,0 +1,28 @@
+.movie-card {
+    background-color: var(--color-card);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.movie-card img {
+    width: 100%;
+    height: auto;
+}
+
+.movie-card h2 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.movie-card h2, .movie-card p {
+    padding: 0.25rem 0.75rem;
+}
+
+.movie-card p {
+    color: var(--color-muted);
+}
+
+.movie-card p:last-child {
+    color: var(--color-secondary);
+    padding-bottom: 0.75rem;
+}

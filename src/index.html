@@ -4,10 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Movie Night Picker</title>
+    <meta name="description" content="Find your next movie for movie night! Here you'll find what you are looking for.">
+    <meta name="author" content="Fabian Reyes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+
+    <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-    <h1>Movie Night Picker</h1>
-    <ul id="movie-list"></ul>
-    <script type="module" src="./js/main.js"></script>
+    <header>
+        <h1>Movie Night Picker</h1>
+    </header>
+    <main>
+        <form id="search-form" class="search-form" role="search">
+            <label for="search-input">Search by title</label>
+            <input type="search" id="search-input" name="query">
+            <button type="submit">Search</button>
+        </form>
+        
+        <p id="status" aria-live="polite"></p>
+        <ul id="movie-list" class="movie-grid"></ul>
+    </main>
+    <footer>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
 </body>
 </html>
