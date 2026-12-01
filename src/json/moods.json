@@ -1,0 +1,6 @@
+[
+    { "id": "laugh", "name": "Laugh", "genres": [35] },
+    { "id": "cry", "name": "Cry", "genres": [18] },
+    { "id": "adrenaline", "name": "Adrenaline", "genres": [28, 12] },
+    { "id": "mystery", "name": "Mystery", "genres": [9648] }
+]

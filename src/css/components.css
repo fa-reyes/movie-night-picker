@@ -26,3 +26,122 @@
     color: var(--color-secondary);
     padding-bottom: 0.75rem;
 }
+
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex: 0 1 450px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.75rem 1rem;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-muted);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.search-form button {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: var(--color-primary);
+}
+
+/* Visible outline for keyboard users */
+.search-form input:focus-visible,
+.search-form button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.filter-form label {
+    display: flex;
+    flex: 1 1 150px;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.filter-form input,
+.filter-form select,
+.filter-form button {
+    padding: 0.75rem;
+    border: 1px solid var(--color-muted);
+    border-radius: 8px;
+    background-color: var(--color-card);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.filter-form button {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-form :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.mood-list {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    border: none;
+}
+
+.filter-form .mood-pill {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.mood-pill span {
+    display: block;
+    padding: 0.5rem 1.25rem;
+    background-color: var(--color-card);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.mood-pill input:checked+span {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+.mood-pill input:focus-visible+span {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}

@@ -10,14 +10,25 @@ async function fetchFromTMDB(endpoint, params = {}) {
         throw new Error(`TMDB error: ${response.status}`);
     }
 
-    const data = await response.json();
+    return response.json();
+}
+
+export async function getPopularMovies() {
+    const data = await fetchFromTMDB("/movie/popular");
     return data.results;
 }
 
-export function getPopularMovies() {
-    return fetchFromTMDB("/movie/popular");
+export async function searchMovies(title) {
+    const data = await fetchFromTMDB("/search/movie", { query: title });
+    return data.results;
 }
 
-export function searchMovies(title) {
-    return fetchFromTMDB("/search/movie", { query: title });
+export async function discoverMovies(params) {
+    const data = await fetchFromTMDB("/discover/movie", params);
+    return data.results;
+}
+
+export async function getGenres() {
+    const data = await fetchFromTMDB("/genre/movie/list");
+    return data.genres;
 }
