@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Movie Details | Movie Night Picker</title>
+    <meta name="description" content="Synopsis, cast, director and ratings of the selected movie.">
+    <meta name="author" content="Fabian Reyes">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600&display=swap">
+
+    <link rel="stylesheet" href="/css/base.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link rel="stylesheet" href="/css/components.css">
+
+    <script type="module" src="/js/detail.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="/index.html" class="back-link">← Back to Movie Night Picker</a>
+    </header>
+    <main>
+        <p id="status" aria-live="polite"></p>
+
+        <article id="movie-detail" class="movie-detail" hidden>
+            <img id="detail-poster" class="detail-poster" width="500" height="750" alt="">
+            <div class="detail-info">
+                <h1 id="detail-title">Movie details</h1>
+                <p id="detail-meta"></p>
+                <h2>Overview</h2>
+                <p id="detail-overview"></p>
+                <h2>Director</h2>
+                <p id="detail-director"></p>
+                <h2>Cast</h2>
+                <p id="detail-cast"></p>
+
+                <h2>Ratings</h2>
+                <dl class="ratings">
+                    <div>
+                        <dt>TMDB</dt>
+                        <dd id="rating-tmdb"></dd>
+                    </div>
+                    <div>
+                        <dt>IMDb</dt>
+                        <dd id="rating-imdb"></dd>
+                    </div>
+                    <div>
+                        <dt>Rotten Tomatoes</dt>
+                        <dd id="rating-rt"></dd>
+                    </div>
+                </dl>
+            </div>
+        </article>
+    </main>
+    <footer>
+        <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    </footer>
+</body>
+
+</html>

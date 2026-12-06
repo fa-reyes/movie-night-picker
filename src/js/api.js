@@ -1,6 +1,9 @@
 const TMDB_BASE_URL = "https://api.themoviedb.org/3";
 const tmdbKey = import.meta.env.VITE_TMDB_API_KEY;
 
+const OMDB_BASE_URL = "https://www.omdbapi.com/";
+const omdbKey = import.meta.env.VITE_OMDB_API_KEY;
+
 // Shared request logic for TMDB
 async function fetchFromTMDB(endpoint, params = {}) {
     const query = new URLSearchParams({ api_key: tmdbKey, ...params });
@@ -31,4 +34,26 @@ export async function discoverMovies(params) {
 export async function getGenres() {
     const data = await fetchFromTMDB("/genre/movie/list");
     return data.genres;
+}
+
+export function getMovieDetails(id) {
+    return fetchFromTMDB(`/movie/${id}`, { append_to_response: "credits,videos" });
+}
+
+export async function getOmdbRatings(imdbId) {
+    const query = new URLSearchParams({ apikey: omdbKey, i: imdbId });
+    const response = await fetch(`${OMDB_BASE_URL}?${query}`);
+
+    if (!response.ok) {
+        throw new Error(`OMDb error: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    // OMDb answers 200 even when something is wrong, so check the body
+    if (data.Response === "False") {
+        throw new Error(`OMDb error: ${data.Error}`);
+    }
+
+    return data;
 }

@@ -21,7 +21,10 @@ function createMovieCard(movie) {
     }
 
     const title = document.createElement("h2");
-    title.textContent = movie.title;
+    const link = document.createElement("a");
+    link.href = `/movie.html?id=${movie.id}`;
+    link.textContent = movie.title;
+    title.appendChild(link);
 
     // release_date looks like "2026-05-14"
     const year = document.createElement("p");
