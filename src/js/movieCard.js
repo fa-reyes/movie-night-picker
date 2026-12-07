@@ -1,9 +1,11 @@
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w342";
 
 // Creates a single movie card
-function createMovieCard(movie) {
+function createMovieCard(movie, index) {
     const item = document.createElement("li");
     item.classList.add("movie-card");
+    // Small delay per card, capped so long lists don't feel slow
+    item.style.setProperty("--delay", `${Math.min(index, 10) * 60}ms`);
 
     // Some movies don't have a poster
     if (movie.poster_path) {
@@ -43,7 +45,12 @@ function createMovieCard(movie) {
 }
 
 // Renders all the movie cards inside the list
-export function renderMovies(movies, list) {
-    const cards = movies.map(createMovieCard);
+// createActions (optional) returns extra content for each card, like buttons
+export function renderMovies(movies, list, createActions) {
+    const cards = movies.map((movie, index) => {
+        const card = createMovieCard(movie, index);
+        if (createActions) card.append(createActions(movie));
+        return card;
+    });
     list.replaceChildren(...cards);
 }

@@ -20,6 +20,19 @@
 <body>
     <header class="site-header">
         <h1>Movie Night Picker</h1>
+
+        <button type="button" id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false"
+            aria-controls="site-nav">
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+        </button>
+        
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+            <a href="/index.html" class="nav-link" aria-current="page">Home</a>
+            <a href="/watchlist.html" class="nav-link">My watchlist</a>
+        </nav>
+
         <form id="search-form" class="search-form" role="search">
             <label for="search-input" class="visually-hidden">Search by title</label>
             <input type="search" id="search-input" name="query" placeholder="Search by title">
@@ -37,38 +50,46 @@
                 </label>
             </fieldset>
 
-            <label>Genre
-                <select name="genre">
-                    <option value="">Any genre</option>
-                </select>
-            </label>
-        
-            <label>Year
-                <input type="number" name="year" min="1900" max="2100">
-            </label>
-        
-            <label>Minimum rating
-                <select name="rating">
-                    <option value="">Any rating</option>
-                    <option value="5">5+</option>
-                    <option value="6">6+</option>
-                    <option value="7">7+</option>
-                    <option value="8">8+</option>
-                </select>
-            </label>
-        
-            <label>Duration
-                <select name="duration">
-                    <option value="">Any duration</option>
-                    <option value="short">Under 90 min</option>
-                    <option value="medium">90 to 120 min</option>
-                    <option value="long">Over 120 min</option>
-                </select>
-            </label>
-        
-            <button type="submit">Apply filters</button>
-        </form>
+            <button type="button" id="surprise-button" class="surprise-button">Surprise me!</button>
+            
+            <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false"
+                aria-controls="filter-fields">Filters</button>
 
+            <div id="filter-fields" class="filter-fields">
+                <label>Genre
+                    <select name="genre">
+                        <option value="">Any genre</option>
+                    </select>
+                </label>
+                
+                <label>Year
+                    <input type="number" name="year" min="1900" max="2100">
+                </label>
+        
+                <label>Minimum rating
+                    <select name="rating">
+                        <option value="">Any rating</option>
+                        <option value="5">5+</option>
+                        <option value="6">6+</option>
+                        <option value="7">7+</option>
+                        <option value="8">8+</option>
+                    </select>
+                </label>
+            
+                <label>Duration
+                    <select name="duration">
+                        <option value="">Any duration</option>
+                        <option value="short">Under 90 min</option>
+                        <option value="medium">90 to 120 min</option>
+                        <option value="long">Over 120 min</option>
+                    </select>
+                </label>
+                
+                <button type="submit">Apply filters</button>
+                <button type="button" id="reset-button" class="reset-button">Reset filters</button>
+            </div>
+        </form>
+        
         <p id="status" aria-live="polite"></p>
         <ul id="movie-list" class="movie-grid"></ul>
     </main>

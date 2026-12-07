@@ -1,4 +1,6 @@
 :root {
+    color-scheme: dark;
+    
     --color-primary: #2dd4bf;
     --color-secondary: #38bdf8;
     --color-muted: #8fa7b3;

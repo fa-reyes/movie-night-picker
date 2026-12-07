@@ -1,5 +1,9 @@
 import { getMovieDetails, getOmdbRatings } from "./api.js";
 import { showMessage } from "./utils.js";
+import { isInWatchlist, isWatched, addToWatchlist, removeFromWatchlist } from "./watchlist.js";
+import { initMenu } from "./menu.js";
+
+initMenu();
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
@@ -80,6 +84,65 @@ async function loadOmdbRatings(imdbId) {
     }
 }
 
+// Picks the official YouTube trailer, or any YouTube trailer if there is none
+function findTrailer(movie) {
+    const trailers = movie.videos.results.filter(
+        (video) => video.site === "YouTube" && video.type === "Trailer"
+    );
+    return trailers.find((video) => video.official) || trailers[0];
+}
+
+// Shows the button. The video loads only when the user clicks it
+function setupTrailer(movie) {
+    const container = document.querySelector("#trailer");
+    const button = document.querySelector("#trailer-button");
+    const message = document.querySelector("#trailer-message");
+    const trailer = findTrailer(movie);
+
+    if (!trailer) {
+        message.textContent = "No trailer available.";
+        return;
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src = `https://www.youtube-nocookie.com/embed/${trailer.key}?autoplay=1`;
+        frame.title = `${movie.title} trailer`;
+        frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        frame.allowFullscreen = true;
+        container.replaceChildren(frame);
+    });
+}
+
+// Adds or removes the movie and keeps the button text in sync
+function setupWatchlist(movie) {
+    const button = document.querySelector("#watchlist-button");
+
+    const updateButton = () => {
+        if (isWatched(movie.id)) {
+            button.textContent = "Already watched";
+            button.disabled = true;
+            return;
+        }
+
+        button.textContent = isInWatchlist(movie.id)
+            ? "Remove from watchlist"
+            : "Add to watchlist";
+    };
+
+    button.addEventListener("click", () => {
+        if (isInWatchlist(movie.id)) {
+            removeFromWatchlist(movie.id);
+        } else {
+            addToWatchlist(movie.id);
+        }
+        updateButton();
+    });
+
+    updateButton();
+}
+
 async function init() {
     if (!movieId) {
         showMessage(status, "No movie selected.");
@@ -93,6 +156,8 @@ async function init() {
         renderDetails(movie);
         renderTmdbRating(movie);
         loadOmdbRatings(movie.imdb_id);
+        setupTrailer(movie);
+        setupWatchlist(movie);
         showMessage(status, "");
     } catch (error) {
         console.error(error);

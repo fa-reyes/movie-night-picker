@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "src/index.html"),
         movie: resolve(__dirname, "src/movie.html"),
+        watchlist: resolve(__dirname, "src/watchlist.html"),
       }
     }
   },

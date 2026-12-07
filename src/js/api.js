@@ -57,3 +57,12 @@ export async function getOmdbRatings(imdbId) {
 
     return data;
 }
+
+export function getMovieSummary(id) {
+    return fetchFromTMDB(`/movie/${id}`);
+}
+
+// Same as discoverMovies, but returns the whole response (with total_pages)
+export function discoverPage(params) {
+    return fetchFromTMDB("/discover/movie", params);
+}

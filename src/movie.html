@@ -22,7 +22,19 @@
 
 <body>
     <header class="site-header">
-        <a href="/index.html" class="back-link">← Back to Movie Night Picker</a>
+        <a href="/index.html" class="back-link">← Back</a>
+        
+        <button type="button" id="menu-button" class="menu-button" aria-label="Menu" aria-expanded="false"
+            aria-controls="site-nav">
+            <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+        </button>
+        
+        <nav id="site-nav" class="site-nav" aria-label="Main">
+            <a href="/index.html" class="nav-link">Home</a>
+            <a href="/watchlist.html" class="nav-link">My watchlist</a>
+        </nav>
     </header>
     <main>
         <p id="status" aria-live="polite"></p>
@@ -32,6 +44,7 @@
             <div class="detail-info">
                 <h1 id="detail-title">Movie details</h1>
                 <p id="detail-meta"></p>
+                <button type="button" id="watchlist-button" class="watchlist-button"></button>
                 <h2>Overview</h2>
                 <p id="detail-overview"></p>
                 <h2>Director</h2>
@@ -54,6 +67,12 @@
                         <dd id="rating-rt"></dd>
                     </div>
                 </dl>
+
+                <h2>Trailer</h2>
+                <div id="trailer" class="trailer">
+                    <button type="button" id="trailer-button" class="trailer-button" hidden>Watch trailer</button>
+                    <p id="trailer-message"></p>
+                </div>
             </div>
         </article>
     </main>
