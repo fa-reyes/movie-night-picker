@@ -67,14 +67,14 @@ async function init() {
     initSearch(form, (query) => {
         filterForm.reset();
         clearSavedFilters();
-        // 1. Search (an empty search shows popular movies)
+        // Search (an empty search shows popular movies)
         loadMovies(query ? (page) => searchMovies(query, page) : getPopularMovies);
     });
 
     initFilters(filterForm, (params) => {
         form.reset();
         setFiltersOpen(false);
-        // 2. Apply filters
+        // Apply filters
         loadMovies((page) => discoverMovies(params, page));
     });
 
@@ -82,20 +82,8 @@ async function init() {
         filterForm.reset();
         form.reset();
         clearSavedFilters();
-        // 3. Reset filters
+        // Reset filters
         loadMovies(getPopularMovies);
-    });
-
-    initSearch(form, (query) => {
-        filterForm.reset();
-        clearSavedFilters();
-        loadMovies(query ? () => searchMovies(query) : getPopularMovies);
-    });
-
-    initFilters(filterForm, (params) => {
-        form.reset();
-        setFiltersOpen(false);
-        loadMovies(() => discoverMovies(params));
     });
     
     surpriseButton.addEventListener("click", async () => {
@@ -118,13 +106,6 @@ async function init() {
         surpriseButton.disabled = false;
     });
 
-    resetButton.addEventListener("click", () => {
-        filterForm.reset();
-        form.reset();
-        clearSavedFilters();
-        loadMovies(getPopularMovies);
-    });
-
     filtersToggle.addEventListener("click", () => {
         setFiltersOpen(!filterFields.classList.contains("is-open"));
     });
@@ -133,11 +114,11 @@ async function init() {
     await loadGenres();
 
     if (restoreFilters(filterForm)) {
-        // 4. Restored filters at the start
+        // Restored filters at the start
         const savedParams = buildParams(filterForm);
         loadMovies((page) => discoverMovies(savedParams, page));
     } else {
-        // 5. Popular movies at the start
+        // Popular movies at the start
         loadMovies(getPopularMovies);
     }
 }
