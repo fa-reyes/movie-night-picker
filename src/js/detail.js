@@ -77,8 +77,7 @@ async function loadOmdbRatings(imdbId) {
                 ? `${data.imdbRating}/10`
                 : "Not available";
         rtElement.textContent = rottenTomatoes ? rottenTomatoes.Value : "Not available";
-    } catch (error) {
-        console.error(error);
+    } catch {
         imdbElement.textContent = "Not available";
         rtElement.textContent = "Not available";
     }
@@ -159,8 +158,7 @@ async function init() {
         setupTrailer(movie);
         setupWatchlist(movie);
         showMessage(status, "");
-    } catch (error) {
-        console.error(error);
+    } catch {
         showMessage(status, "Unable to load this movie. Please try again later.");
     }
 }

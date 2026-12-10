@@ -47,10 +47,9 @@ async function loadMovies(source, page = 1) {
             window.scrollTo({ top: 0 });
         });
         showMessage(status, movies.length ? "" : "No movies found.");
-    } catch (error) {
+    } catch {
         if (requestId !== latestRequest) return;
 
-        console.error(error);
         showMessage(status, "Unable to load movies. Please try again later.");
     }
 }
@@ -59,8 +58,7 @@ async function loadGenres() {
     try {
         const genres = await getGenres();
         renderGenres(filterForm.elements.genre, genres);
-    } catch (error) {
-        console.error(error);
+    } catch {
         filterForm.elements.genre.options[0].textContent = "Genres unavailable";
     }
 }
@@ -113,8 +111,7 @@ async function init() {
             }
 
             showMessage(status, "No movies match these filters. Try changing them.");
-        } catch (error) {
-            console.error(error);
+        } catch {
             showMessage(status, "Unable to pick a movie. Please try again later.");
         }
 
