@@ -6,6 +6,9 @@ import { initFilters, renderGenres, buildParams, restoreFilters, clearSavedFilte
 import { renderMoods } from "./moods.js";
 import { pickRandomMovie } from "./surprise.js";
 import { initMenu } from "./menu.js";
+import { renderPagination } from "./pagination.js";
+
+const pagination = document.querySelector("#pagination");
 
 initMenu();
 
@@ -26,22 +29,29 @@ function setFiltersOpen(isOpen) {
 
 let latestRequest = 0;
 
-async function loadMovies(request) {
+// source is a function that receives a page number and returns { movies, totalPages }
+async function loadMovies(source, page = 1) {
     const requestId = ++latestRequest;
     list.replaceChildren();
-    showMessage(status, "Loading movies");
+    pagination.replaceChildren();
+    showMessage(status, "Loading movies...");
 
     try {
-        const movies = await request();
+        const { movies, totalPages } = await source(page);
+        // Ignore old responses if a newer request started
         if (requestId !== latestRequest) return;
 
         renderMovies(movies, list);
+        renderPagination(pagination, page, totalPages, (newPage) => {
+            loadMovies(source, newPage);
+            window.scrollTo({ top: 0 });
+        });
         showMessage(status, movies.length ? "" : "No movies found.");
     } catch (error) {
         if (requestId !== latestRequest) return;
 
         console.error(error);
-        showMessage(status, "Unable to load Movies. Please try again later.");
+        showMessage(status, "Unable to load movies. Please try again later.");
     }
 }
 
@@ -56,6 +66,28 @@ async function loadGenres() {
 }
 
 async function init() {
+    initSearch(form, (query) => {
+        filterForm.reset();
+        clearSavedFilters();
+        // 1. Search (an empty search shows popular movies)
+        loadMovies(query ? (page) => searchMovies(query, page) : getPopularMovies);
+    });
+
+    initFilters(filterForm, (params) => {
+        form.reset();
+        setFiltersOpen(false);
+        // 2. Apply filters
+        loadMovies((page) => discoverMovies(params, page));
+    });
+
+    resetButton.addEventListener("click", () => {
+        filterForm.reset();
+        form.reset();
+        clearSavedFilters();
+        // 3. Reset filters
+        loadMovies(getPopularMovies);
+    });
+
     initSearch(form, (query) => {
         filterForm.reset();
         clearSavedFilters();
@@ -103,9 +135,12 @@ async function init() {
     renderMoods(document.querySelector("#mood-list"));
     await loadGenres();
 
-     if (restoreFilters(filterForm)) {
-        loadMovies(() => discoverMovies(buildParams(filterForm)));
+    if (restoreFilters(filterForm)) {
+        // 4. Restored filters at the start
+        const savedParams = buildParams(filterForm);
+        loadMovies((page) => discoverMovies(savedParams, page));
     } else {
+        // 5. Popular movies at the start
         loadMovies(getPopularMovies);
     }
 }
