@@ -1,5 +1,5 @@
 import { getPopularMovies, searchMovies, discoverMovies, getGenres } from "./api.js";
-import { renderMovies } from "./movieCard.js";
+import { renderMovies } from "./movie-card.js";
 import { showMessage } from "./utils.js";
 import { initSearch } from "./search.js";
 import { initFilters, renderGenres, buildParams, restoreFilters, clearSavedFilters } from "./filters.js";

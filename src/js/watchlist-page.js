@@ -1,6 +1,6 @@
 import { getMovieSummary } from "./api.js";
 import { getWatchlist, getWatched, markAsWatched, removeFromWatchlist, removeFromWatched } from "./watchlist.js";
-import { renderMovies } from "./movieCard.js";
+import { renderMovies } from "./movie-card.js";
 import { showMessage } from "./utils.js";
 import { initMenu } from "./menu.js";
 
