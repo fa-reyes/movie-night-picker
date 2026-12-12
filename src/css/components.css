@@ -483,6 +483,7 @@
 .site-header h1,
 .back-link {
     order: 1;
+    margin-right: auto;
 }
 
 .search-form {
@@ -556,6 +557,37 @@
 
 .pagination :focus-visible {
     outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+}
+
+/* ----- Logo ----- */
+.site-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.site-header h1 img {
+    width: clamp(64px, 14vw, 96px);
+    height: clamp(64px, 14vw, 96px);
+    flex-shrink: 0;
+    border-radius: 18px;
+}
+
+/* movie.html: logo as a link to Home */
+.logo-link {
+    order: 0;
+    display: inline-flex;
+}
+
+.logo-link img {
+    width: clamp(48px, 10vw, 64px);
+    height: clamp(48px, 10vw, 64px);
+    border-radius: 10px;
+}
+
+.logo-link:focus-visible {
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
 }
 
