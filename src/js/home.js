@@ -37,7 +37,7 @@ async function loadMovies(source, page = 1) {
         // Ignore old responses if a newer request started
         if (requestId !== latestRequest) return;
 
-        renderMovies(movies, list);
+        renderMovies(movies.slice(0, 12), list);
         renderPagination(pagination, page, totalPages, (newPage) => {
             loadMovies(source, newPage);
             window.scrollTo({ top: 0 });

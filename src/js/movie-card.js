@@ -1,4 +1,4 @@
-const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w342";
+const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w154";
 
 // Creates a single movie card
 function createMovieCard(movie, index) {
